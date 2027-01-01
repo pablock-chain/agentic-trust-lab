@@ -1,0 +1,15 @@
+test_budget_reserves_unknown (test_lab.TestLab.test_budget_reserves_unknown) ... ok
+test_changed_terms_even_with_new_approval (test_lab.TestLab.test_changed_terms_even_with_new_approval) ... ok
+test_evidence_and_tamper (test_lab.TestLab.test_evidence_and_tamper) ... ok
+test_loop_depth (test_lab.TestLab.test_loop_depth) ... ok
+test_lost_reply_and_restart (test_lab.TestLab.test_lost_reply_and_restart) ... ok
+test_no_evidence_after_crash (test_lab.TestLab.test_no_evidence_after_crash) ... ok
+test_normal (test_lab.TestLab.test_normal) ... ok
+test_same_retry (test_lab.TestLab.test_same_retry) ... ok
+test_stale_approval (test_lab.TestLab.test_stale_approval) ... ok
+test_wrong_receipt_binding (test_lab.TestLab.test_wrong_receipt_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.010s
+
+OK
