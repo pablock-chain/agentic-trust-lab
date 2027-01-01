@@ -1,0 +1,21 @@
+Pinned source: 5f14d6697bdb2a91a878ee8b9e6a61ad3fd962b8
+Sequential control: first allowed; second denied; budget=10, recorded=6
+Overlapping schedule: both admitted; simulated successful settlements recorded=12; budget=10
+Boundary: reproduced policy-method interleaving; not a full SDK integration or real payment.
+test_cross_worker_restart_unknown_holds_budget (test_guard.TestGuard.test_cross_worker_restart_unknown_holds_budget) ... ok
+test_cycle_does_not_consume_budget (test_guard.TestGuard.test_cycle_does_not_consume_budget) ... ok
+test_depth_is_derived_and_bounded (test_guard.TestGuard.test_depth_is_derived_and_bounded) ... ok
+test_evidence_lineage_integrity_and_truncation (test_guard.TestGuard.test_evidence_lineage_integrity_and_truncation) ... ok
+test_invalid_units_and_asset (test_guard.TestGuard.test_invalid_units_and_asset) ... ok
+test_latched_circuit_and_late_settlement (test_guard.TestGuard.test_latched_circuit_and_late_settlement) ... ok
+test_parallel_fanout_reservation_atomic (test_guard.TestGuard.test_parallel_fanout_reservation_atomic) ... ok
+test_release_requires_terminal_evidence (test_guard.TestGuard.test_release_requires_terminal_evidence) ... ok
+test_sibling_fanout_shares_root_cap (test_guard.TestGuard.test_sibling_fanout_shares_root_cap) ... ok
+test_stable_execution_and_changed_terms (test_guard.TestGuard.test_stable_execution_and_changed_terms) ... ok
+test_unrelated_agent_cannot_inherit_scope (test_guard.TestGuard.test_unrelated_agent_cannot_inherit_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.018s
+
+OK
+Concurrent-reservation test: 20/20 repeat runs passed.
