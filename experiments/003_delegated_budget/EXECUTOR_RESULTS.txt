@@ -1,0 +1,23 @@
+01 sequential control: 1 settlement call, second denied
+02 concurrent executor: both admitted; synthetic recorded total=12, cap=10
+03 verify-denied: settlement_calls=0, policy_records=[]
+04 verify-error: settlement_calls=0, policy_records=[]
+05 delegate-error: settlement_calls=0, policy_records=[]
+06 settle-denied: settlement_calls=1, policy_records=[('one', False)]
+07 settle-error: settlement_calls=1, policy_records=[('one', False)]
+08 settle-cancel: settlement_calls=1, policy_records=[]
+09 event delivery failure after successful settlement: policy records True then False
+10 candidate concurrent adapter: one admitted, one denied; exposure=6
+11 repeat, changed terms and unauthorized caller: no additional settlement call
+12 candidate evidence chain: valid; truncation rejected with trusted head
+13 candidate verify-denied: FAILED_PROVEN, exposure=0
+14 candidate verify-error: FAILED_PROVEN, exposure=0
+15 candidate delegate-error: FAILED_PROVEN, exposure=0
+16 candidate settle-denied: UNKNOWN, exposure=6
+17 candidate settle-error: UNKNOWN, exposure=6
+18 candidate settle-cancel: UNKNOWN, exposure=6
+19 candidate success: SETTLED, exposure=6
+20 simultaneous same-ID retry: cannot dispatch or interfere with first invocation's cleanup
+21 malformed amount: candidate rejects before verification
+21/21 scenarios passed (original executor control flow; simulated SDK/facilitator boundaries)
+20/20 repeat runs passed.
