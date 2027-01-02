@@ -5,6 +5,14 @@ ERC-8547 conformance suite, an optional standardized profile, or an A2A/x402
 integration. No live chain, validator, ERC-8373 authority proof, payments,
 identity registry or credentials are used.
 
+## Review follow-up (2027-01-02)
+
+See [optional off-chain evidence profile](profile/README.md) for the source-relative
+checker, fixed vectors and independent Python/JavaScript implementations responding
+to [author feedback](https://github.com/ethereum/ERCs/pull/2319#issuecomment-8292854459).
+The original prototype below is retained for primitive regressions; invalid signatures
+now return unknown, including forged contradictory receipts.
+
 ## Reproduce
 
 Python 3.12 and OpenSSL 3.5+ with ML-DSA-65 and KECCAK-256 in the default provider.
@@ -37,7 +45,7 @@ external execution or absence of on-chain transactions.
 
 ## Observed results
 
-Run with OpenSSL 3.5.10: 12/12 test methods passed. In the upstream fixture:
+Run with OpenSSL 3.5.10: 13/13 test methods passed. In the upstream fixture:
 - official ML-DSA-65 signatures for v1, v2 and v3 verified independently, and
   modified signed bytes or signatures were rejected;
 - entry Merkle root, empty root, legacy message leaf, signature-binding
@@ -50,8 +58,8 @@ In the synthetic fixture:
   core-shaped agent daily log using an uncited entry;
 - the receipt binds a task, stable execution ID, issuer/requester, expected
   authorization digest and expected outcome digest;
-- substituted outcome, changed authorization, cross-execution replay and
-  wrong signer are rejected; repeats of the *same* observation stay valid;
+- authenticated substituted outcome, changed authorization and cross-execution
+  replay are contradictions; wrong signer is reported unknown; repeats of the *same* observation stay valid;
 - a missing receipt or unknown trusted public key yields unknown;
 - agent key rotation preserves raw signature verification with the old public
   key, not with the new key; historical authority remains unknown without
@@ -72,5 +80,5 @@ attestation. The closed ASCII fixture serialization is not general JCS. The
 test of old vs new keys demonstrates crypto verification only, not key recovery
 or historical authority. No claim is made about SLH-DSA or hybrid signatures.
 
-The next step is agreement on scope, then actual A2A task receipts and a
-source-relative verifier; separate the profile results from all core outputs.
+The follow-up profile uses synthetic source-relative receipts; actual A2A task
+receipts and source integration remain future work.
