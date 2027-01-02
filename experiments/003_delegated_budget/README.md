@@ -5,6 +5,12 @@ Independent offline research, 2027-01-01. Related:
 [A2A-x402 #60](https://github.com/google-agentic-commerce/a2a-x402/issues/60)
 and open [PR #90](https://github.com/google-agentic-commerce/a2a-x402/pull/90).
 
+## Follow-up — original executor control flow (2027-01-02)
+
+See [executor experiment](EXECUTOR.md) for the byte-pinned, unmodified PR #90
+executor exercised with synthetic SDK/facilitator boundary doubles. 21/21 scenarios
+and 20/20 repeated runs passed. This is not a full SDK integration.
+
 ## Upstream observation and scope
 
 PR #90 proposes a pre-settlement `SpendingPolicy` check followed by
