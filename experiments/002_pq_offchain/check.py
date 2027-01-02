@@ -89,9 +89,9 @@ def assess_receipt(expected, evidence, trusted_key):
     """Separate optional-profile result: authentic claim, not proof of actual execution."""
     if evidence is None or trusted_key is None:
         return "unknown"
-    if evidence["record"] != expected:
-        return "false"
-    return "true" if verify(trusted_key, json_bytes(evidence["record"]), evidence["sig"]) else "false"
+    if not verify(trusted_key, json_bytes(evidence["record"]), evidence["sig"]):
+        return "unknown"
+    return "true" if evidence["record"] == expected else "false"
 
 def profile_result(expected, evidence, trusted_key):
     return {"receiptBinding": assess_receipt(expected,evidence,trusted_key),
@@ -178,7 +178,11 @@ class SyntheticTask(unittest.TestCase):
         self.assertEqual(assess_receipt(self.record,None,self.key),"unknown")
         self.assertEqual(assess_receipt(self.record,self.evidence,None),"unknown")
     def test_wrong_signer(self):
-        self.assertEqual(assess_receipt(self.record,self.evidence,self.other),"false")
+        self.assertEqual(assess_receipt(self.record,self.evidence,self.other),"unknown")
+    def test_forged_contradiction_is_unknown(self):
+        altered=copy.deepcopy(self.record); altered["requester"]="another-agent"
+        forged={"record":altered,"sig":sign(self.other_signer,json_bytes(altered))}
+        self.assertEqual(assess_receipt(self.record,forged,self.key),"unknown")
     def test_signed_uncited_entry_and_rotated_key(self):
         self.assertTrue(self.entry.endswith("|"))
         self.assertEqual(json.loads(self.message)["agentId"],2**80+1)
