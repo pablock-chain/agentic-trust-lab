@@ -1,0 +1,19 @@
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+test_all_three_official_signatures (__main__.OfficialVectors.test_all_three_official_signatures) ... ok
+test_day_tree_and_proof (__main__.OfficialVectors.test_day_tree_and_proof) ... ok
+test_entries_root_and_empty (__main__.OfficialVectors.test_entries_root_and_empty) ... ok
+test_keccak_domain (__main__.OfficialVectors.test_keccak_domain) ... ok
+test_upstream_blob (__main__.OfficialVectors.test_upstream_blob) ... ok
+test_changed_authorization (__main__.SyntheticTask.test_changed_authorization) ... ok
+test_cross_execution_replay_and_repeat_observation (__main__.SyntheticTask.test_cross_execution_replay_and_repeat_observation) ... ok
+test_forged_contradiction_is_unknown (__main__.SyntheticTask.test_forged_contradiction_is_unknown) ... ok
+test_missing_evidence_and_untrusted_identity_are_unknown (__main__.SyntheticTask.test_missing_evidence_and_untrusted_identity_are_unknown) ... ok
+test_signed_uncited_entry_and_rotated_key (__main__.SyntheticTask.test_signed_uncited_entry_and_rotated_key) ... ok
+test_substituted_outcome (__main__.SyntheticTask.test_substituted_outcome) ... ok
+test_valid_receipt_does_not_prove_execution (__main__.SyntheticTask.test_valid_receipt_does_not_prove_execution) ... ok
+test_wrong_signer (__main__.SyntheticTask.test_wrong_signer) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.388s
+
+OK
